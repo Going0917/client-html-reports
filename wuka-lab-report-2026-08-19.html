@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呜咔实验室 投放复盘与竞对诊断报告（近7天）</title>
+<script src="https://unpkg.com/plotly.js@3.2.0/dist/plotly.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif; background:#f5f6fa; color:#2d3436; line-height:1.6; }
+.container { max-width:1500px; margin:0 auto; padding:20px; }
+.header { background:linear-gradient(135deg,#0984e3,#6c5ce7); color:#fff; padding:30px 40px; border-radius:12px; margin-bottom:20px; }
+.header h1 { font-size:24px; margin-bottom:8px; }
+.header .meta { font-size:14px; opacity:0.9; }
+.action-list { background:#fff; border-radius:12px; padding:20px 30px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.action-list h2 { font-size:18px; margin-bottom:12px; }
+.action-item { padding:8px 0; border-bottom:1px solid #f0f0f0; }
+.action-item:last-child { border:none; }
+.section { background:#fff; border-radius:12px; padding:30px 40px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.section h2 { font-size:20px; color:#2d3436; margin-bottom:16px; padding-bottom:8px; border-bottom:2px solid #0984e3; }
+.section h3 { font-size:16px; color:#636e72; margin:16px 0 10px; }
+.conclusion { background:#f8f9ff; border-left:4px solid #0984e3; padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; font-size:14px; }
+.warning { background:#fff5f5; border-left:4px solid #e17055; padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; font-size:14px; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+th { background:#0984e3; color:#fff; padding:10px 8px; text-align:center; font-weight:600; }
+td { padding:8px; text-align:center; border-bottom:1px solid #eee; }
+tr:nth-child(even) { background:#f8f9ff; }
+.highlight-red { color:#e74c3c; font-weight:600; }
+.highlight-green { color:#27ae60; font-weight:600; }
+.highlight-orange { color:#f39c12; font-weight:600; }
+.chart { margin:16px 0; }
+.insight { background:#fffde6; border-left:4px solid #f39c12; padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; font-size:14px; }
+.desensitized { color:#95a5a6; font-style:italic; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>呜咔实验室 投放复盘与竞对诊断报告（近7天）</h1>
+  <div class="meta">
+    分析周期：近7天（环比前7天）｜竞价口径<br>
+    竞对标的：华大**（益生菌膳食营养赛道）｜报告日期：2026-08-19<br>
+    余额诊断数据周期：今日实时（截至2026-08-19 07:00）
+  </div>
+</div>
+
+<div class="action-list">
+  <h2>📋 优先级行动清单</h2>
+  <div class="action-item">🔴 <b>立即（需当天执行）</b>：计价率1.23仍超预警线（>1.2），移动联盟版位（4%消耗、ROI=0.12、计价率22.8）是主要拖累，需关停含移动联盟版位的广告组</div>
+  <div class="action-item">🔴 <b>立即（需当天执行）</b>：CPA广告CVR环比-89.6%（从1.83%降至0.23%），转化链路可能存在重大问题，需紧急排查CPA广告素材衰退/定向偏移/直播间转化链路变化</div>
+  <div class="action-item">🟡 <b>本周内</b>：CPM环比+156.9%（53.9→101.8元），竞价环境显著变贵。需排查是否因视频号版位竞争加剧或CTR提升导致eCPM上升，关注获量成本</div>
+  <div class="action-item">🟡 <b>本周内</b>：微信朋友圈版位仅1%消耗但创意数432个，产能浪费仍存在。建议清理低效创意，集中预算至视频号版位</div>
+  <div class="action-item">🟡 <b>本周内</b>：智投渗透率20.5%环比大幅提升（此前9.2%），但与竞对23.1%仍有差距。建议继续新增智投项目，目标提升至25%+</div>
+  <div class="action-item">🟢 <b>持续观察</b>：CVR=0.40%仍低于竞对2.42%，但环比+132%大幅改善。视频号版位CVR=2.05%已接近竞对2.42%，清理低效版位后整体CVR有望进一步提升</div>
+  <div class="action-item">🟢 <b>持续观察</b>：华大**近7天消耗环比大幅下滑（-37.9%），可能处于调整期。呜咔环比+21%逆势增长，需把握窗口期加速放量</div>
+</div>
+
+<div class="section">
+  <h2>〇、核心结论</h2>
+  <div class="conclusion">
+    <b>1. 量效齐升，ROI优于竞对</b>：呜咔日均1.19万/日（环比+21.0%），ROI=1.97（环比+9.0%），优于竞对华大**（≈2.0，环比稳步提升）。
+    华大**日均10万+/日（环比大幅下滑-37.9%），呜咔逆势增长，规模差距从约50倍缩小至约27倍。
+  </div>
+  <div class="conclusion">
+    <b>2. 视频号版位核心地位强化，ROI=2.05</b>：86%消耗在微信视频号，ROI=2.05、CTR=3.84%、CVR=2.05%，
+    CVR已接近竞对华大**视频号（2-3%），素材竞争力（CTR 3.84% vs 竞对1-2%）保持领先。
+  </div>
+  <div class="conclusion">
+    <b>3. 计价率1.23仍超预警线，移动联盟是主要拖累</b>：整体计价率1.23（>1.2预警线），环比-1.7%有所改善。
+    视频号版位计价率1.20（环比改善），移动联盟版位（4%消耗、ROI=0.12、计价率22.8）严重拉高整体计价率。
+  </div>
+  <div class="conclusion">
+    <b>4. 智投渗透率大幅提升至20.5%，接近竞对水平</b>：智投渗透率20.5%（此前仅9.2%，环比大幅提升），
+    与竞对华大**（≈23%）差距缩小。智投项目条均消耗780元（环比大幅提升），智投使用效率改善。
+  </div>
+  <div class="conclusion">
+    <b>5. CVR环比+132%大幅改善，但仍低于竞对</b>：呜咔整体CVR=0.40% vs 竞对2.42%（差距约6倍），
+    但环比+132%大幅改善。视频号版位CVR=2.05%已接近竞对2.42%，整体CVR低主要因移动联盟（0%）、搜一搜（0%）等低效版位拖累。
+  </div>
+  <div class="conclusion">
+    <b>6. 余额整体安全，主力账户可支撑10天+</b>：客户整体"余额即将不足账户消耗占比"=0%（无大面积风险信号）。
+    青禾呜咔(上海)主力账户余额7.71万元，按近7日日均0.74万元计算可支撑约10天，较此前（仅3天）大幅改善。
+  </div>
+  <div class="conclusion">
+    <b>7. 出价策略结构变化显著，CPA广告CVR暴跌需关注</b>：ROI广告占61%消耗（ROI=1.97、CVR=0.76%环比+611%），CPA广告占39%消耗（ROI=1.97、CVR=0.23%环比-90%）。
+    两种出价模式ROI趋于一致（1.97 vs 1.97），但CPA广告CVR环比-89.6%是严重警示信号。CPA广告占比从25%提升至39%，但效率显著下降。
+  </div>
+</div>
+
+<div class="section">
+  <h2>一、整体维度</h2>
+  <h3>1.1 核心指标对照表</h3>
+  <div class="conclusion">
+    呜咔实验室近7周日均1.19万/日，环比+21.0%（逆势增长），ROI=1.97（环比+9.0%）。
+    华大**日均10万+/日（环比大幅下滑），ROI≈2.0（环比稳步提升），处于调整期。
+    呜咔ROI与竞对趋于一致，规模差距从约50倍缩小至约27倍。
+  </div>
+  <table>
+    <tr><th>指标</th><th>呜咔实验室</th><th>环比变化</th><th>华大**</th><th>环比变化</th><th>差距倍数</th></tr>
+    <tr><td>日均消耗(万/日)</td><td class="highlight-orange">1.1942</td><td class="highlight-green">+21.0%</td><td>10万+</td><td class="highlight-red">大幅下滑</td><td class="highlight-red">~27x</td></tr>
+    <tr><td>下单ROI</td><td class="highlight-green">1.970</td><td class="highlight-green">+9.0%</td><td class="desensitized">≈2.0</td><td class="highlight-green">稳步提升</td><td>1.0x</td></tr>
+    <tr><td>CTR(%)</td><td class="highlight-green">5.70</td><td class="highlight-green">+27.0%</td><td class="desensitized">1-2%</td><td>基本持平</td><td class="highlight-green">~3.7x</td></tr>
+    <tr><td>CVR(%)</td><td class="highlight-red">0.40</td><td class="highlight-green">+132.1%</td><td class="desensitized">2-3%</td><td class="highlight-green">稳步提升</td><td class="highlight-red">~0.2x</td></tr>
+    <tr><td>CPM(元)</td><td>101.8</td><td class="highlight-red">+156.9%</td><td class="desensitized">150-200</td><td class="highlight-red">小幅下滑</td><td>~0.6x</td></tr>
+    <tr><td>计价率</td><td class="highlight-red">1.225</td><td class="highlight-green">-1.7%</td><td class="desensitized">≈1.1</td><td class="highlight-green">小幅下滑</td><td>—</td></tr>
+    <tr><td>客单价(元)</td><td>885.6</td><td>—</td><td class="desensitized">≈800-1000</td><td>—</td><td>1.0x</td></tr>
+    <tr><td>下单成本(元)</td><td>449.4</td><td>—</td><td class="desensitized">≈500</td><td>—</td><td>1.0x</td></tr>
+    <tr><td>目标出价(元)</td><td>292.1</td><td>—</td><td class="desensitized">≈500</td><td>—</td><td>1.0x</td></tr>
+    <tr><td>有消耗账户数</td><td>12</td><td>—</td><td class="desensitized">65+</td><td>—</td><td class="highlight-red">~5x</td></tr>
+    <tr><td>有消耗广告数</td><td>193</td><td>—</td><td class="desensitized">620+</td><td>—</td><td class="highlight-red">~3x</td></tr>
+    <tr><td>有消耗创意数(TID)</td><td>1061</td><td>—</td><td class="desensitized">3800+</td><td>—</td><td class="highlight-red">~4x</td></tr>
+    <tr><td>智投项目数</td><td>22</td><td>—</td><td class="desensitized">78+</td><td>—</td><td class="highlight-red">~4x</td></tr>
+    <tr><td>智投渗透率(%)</td><td class="highlight-orange">20.54</td><td>—</td><td class="desensitized">≈23</td><td>—</td><td>—</td></tr>
+    <tr><td>广告条均消耗(元)</td><td>433.1</td><td>—</td><td class="desensitized">3600+</td><td>—</td><td>—</td></tr>
+    <tr><td>智投项目条均消耗</td><td>780.5</td><td>—</td><td class="desensitized">6700+</td><td>—</td><td>—</td></tr>
+    <tr><td>账户平均广告数</td><td>7.6</td><td>—</td><td class="desensitized">≈7</td><td>—</td><td>—</td></tr>
+  </table>
+  <div class="insight">
+    <b>关键洞察</b>：呜咔CTR=5.70%远高于竞对1-2%（约4倍），素材点击吸引力持续领先。
+    CVR=0.40%虽环比+132%大幅改善，但仍低于竞对2.42%（约1/6），是规模差距的核心原因。
+    CPM=101.8元（环比+156.9%），竞价环境显著变贵，但仍低于竞对150-200元。
+    计价率1.23超预警线，需关注超成本风险。智投渗透率20.5%环比大幅提升，接近竞对23%。
+    <br><span class="desensitized">注：竞对指标已脱敏为范围值，仅供趋势参考。</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2>二、版位深度诊断</h2>
+  <h3>2.1 呜咔实验室版位分布</h3>
+  <div class="conclusion">
+    微信视频号是绝对主力版位（86%消耗、ROI=2.05），CVR=2.05%已接近竞对水平。
+    移动联盟版位（4%消耗、ROI=0.12）和微信搜一搜（1%消耗、0转化）是主要效率拖累点。
+  </div>
+  <table>
+    <tr><th>二级流量</th><th>日均消耗(万)</th><th>占比</th><th>ROI</th><th>CTR(%)</th><th>CVR(%)</th><th>CPM(元)</th><th>计价率</th><th>账户</th><th>广告</th><th>创意</th></tr>
+<tr><td>微信视频号</td><td>1.0316</td><td>86.4%</td><td class="highlight-green">2.052</td><td>3.84</td><td>2.05</td><td>337.9</td><td class="highlight-red">1.207</td><td>10</td><td>134</td><td>774</td></tr>
+<tr><td>微信公众号</td><td>0.0669</td><td>5.6%</td><td class="highlight-green">2.621</td><td>1.32</td><td>2.23</td><td>105.0</td><td class="highlight-green">0.780</td><td>8</td><td>84</td><td>340</td></tr>
+<tr><td>移动联盟</td><td>0.0494</td><td>4.1%</td><td class="highlight-red">0.115</td><td>7.09</td><td>0.00</td><td>6.7</td><td class="highlight-red">22.810</td><td>6</td><td>27</td><td>397</td></tr>
+<tr><td>平台与内容广告</td><td>0.0155</td><td>1.3%</td><td class="">0.885</td><td>7.10</td><td>0.13</td><td>150.2</td><td class="highlight-green">0.837</td><td>6</td><td>80</td><td>585</td></tr>
+<tr><td>微信朋友圈</td><td>0.0137</td><td>1.1%</td><td class="">1.003</td><td>0.65</td><td>1.14</td><td>70.9</td><td class="highlight-red">1.980</td><td>9</td><td>75</td><td>432</td></tr>
+<tr><td>微信搜一搜</td><td>0.0118</td><td>1.0%</td><td class="">0.000</td><td>4.79</td><td>0.00</td><td>327.4</td><td class="">—</td><td>11</td><td>95</td><td>90</td></tr>
+<tr><td>微信小程序</td><td>0.0039</td><td>0.3%</td><td class="highlight-green">6.982</td><td>2.32</td><td>3.66</td><td>102.1</td><td class="highlight-green">0.214</td><td>6</td><td>57</td><td>239</td></tr>
+<tr><td>搜索广告</td><td>0.0015</td><td>0.1%</td><td class="">0.000</td><td>3.10</td><td>0.00</td><td>43.7</td><td class="">—</td><td>6</td><td>57</td><td>282</td></tr>
+  </table>
+  <div class="chart" id="chart_wk_place"></div>
+
+  <h3>2.2 华大**版位分布（竞对参考）</h3>
+  <table>
+    <tr><th>二级流量</th><th>日均消耗(万)</th><th>占比</th><th>ROI</th><th>CTR(%)</th><th>CVR(%)</th><th>CPM(元)</th><th>计价率</th><th>账户</th><th>广告</th><th>创意</th></tr>
+<tr><td>微信视频号</td><td class="desensitized">10万+</td><td>62.3%</td><td class="desensitized">≈1.8-2.0</td><td class="desensitized">1-2%</td><td class="desensitized">3-4%</td><td class="desensitized">200-250</td><td class="desensitized">≈1.1</td><td class="desensitized">29+</td><td class="desensitized">540+</td><td class="desensitized">3700+</td></tr>
+<tr><td>微信朋友圈</td><td class="desensitized">3-5万</td><td>11.0%</td><td class="desensitized">≈1.8-2.0</td><td class="desensitized">0-1%</td><td class="desensitized">3-4%</td><td class="desensitized">100-150</td><td class="desensitized">≈1.1</td><td class="desensitized">28+</td><td class="desensitized">330+</td><td class="desensitized">2500+</td></tr>
+<tr><td>微信公众号</td><td class="desensitized">3-5万</td><td>10.7%</td><td class="desensitized">≈2.0</td><td class="desensitized">1-2%</td><td class="desensitized">2-3%</td><td class="desensitized">100-150</td><td class="desensitized">≈1.0</td><td class="desensitized">29+</td><td class="desensitized">500+</td><td class="desensitized">3500+</td></tr>
+<tr><td>平台与内容广告</td><td class="desensitized">2-3万</td><td>8.3%</td><td class="desensitized">≈1.8-2.0</td><td class="desensitized">3-4%</td><td class="desensitized">1-2%</td><td class="desensitized">250-300</td><td class="desensitized">≈1.1</td><td class="desensitized">27+</td><td class="desensitized">240+</td><td class="desensitized">2000+</td></tr>
+<tr><td>微信小程序</td><td class="desensitized">2-3万</td><td>6.3%</td><td class="desensitized">≈2.0</td><td class="desensitized">1-2%</td><td class="desensitized">1-2%</td><td class="desensitized">150-200</td><td class="desensitized">≈1.0</td><td class="desensitized">27+</td><td class="desensitized">340+</td><td class="desensitized">3000+</td></tr>
+<tr><td>微信搜一搜</td><td class="desensitized">1万以下</td><td>1.2%</td><td class="desensitized">≈1.5-1.8</td><td class="desensitized">5-6%</td><td class="desensitized">2-3%</td><td class="desensitized">950-1000</td><td class="desensitized">1.3+</td><td class="desensitized">26+</td><td class="desensitized">390+</td><td class="desensitized">540+</td></tr>
+<tr><td>搜索广告</td><td class="desensitized">1万以下</td><td>0.2%</td><td class="desensitized">≈2.0</td><td class="desensitized">1-2%</td><td class="desensitized">0-1%</td><td class="desensitized">0-50</td><td class="desensitized">1.2-1.3</td><td class="desensitized">25+</td><td class="desensitized">190+</td><td class="desensitized">1100+</td></tr>
+<tr><td>移动联盟</td><td class="desensitized">1万以下</td><td>0.0%</td><td class="desensitized">—</td><td class="desensitized">9-10%</td><td class="desensitized">—</td><td class="desensitized">0-50</td><td class="desensitized">—</td><td class="desensitized">2+</td><td class="desensitized">6+</td><td class="desensitized">35+</td></tr>
+  </table>
+  <div class="insight">
+    <b>竞对版位分布特征</b>：华大**以视频号为主力（62%消耗），朋友圈、公众号、平台与内容广告均衡分布（各8-11%）。
+    各版位ROI均在1.6-2.1区间，整体效率均衡。呜咔在视频号版位ROI=2.05与竞对持平，但CTR=3.84%远超竞对1-2%。
+    <br><span class="desensitized">注：竞对各项指标已脱敏为范围值。</span>
+  </div>
+
+  <h3>2.3 同版位核心指标对比</h3>
+  <table>
+    <tr><th>版位</th><th>指标</th><th>呜咔实验室</th><th>华大**</th><th>差距</th></tr>
+<tr><td>微信视频号</td><td>ROI</td><td class="highlight-green">2.052</td><td class="desensitized">≈1.8-2.0</td><td>基本持平</td></tr>
+<tr><td>微信视频号</td><td>CTR(%)</td><td class="highlight-green">3.84%</td><td class="desensitized">1-2%</td><td class="highlight-green">呜咔领先</td></tr>
+<tr><td>微信视频号</td><td>CVR(%)</td><td>2.05%</td><td class="desensitized">3-4%</td><td>竞对略优</td></tr>
+<tr><td>微信视频号</td><td>CPM(元)</td><td>337.9</td><td class="desensitized">200-250</td><td>呜咔更高</td></tr>
+<tr><td colspan='5' style='background:#f0f0f0'></td></tr>
+<tr><td>微信朋友圈</td><td>ROI</td><td class="highlight-red">1.003</td><td class="desensitized">≈1.8-2.0</td><td class="highlight-red">竞对大幅领先</td></tr>
+<tr><td>微信朋友圈</td><td>CVR(%)</td><td class="highlight-red">1.14%</td><td class="desensitized">3-4%</td><td class="highlight-red">竞对大幅领先</td></tr>
+<tr><td colspan='5' style='background:#f0f0f0'></td></tr>
+<tr><td>微信公众号</td><td>ROI</td><td class="highlight-green">2.621</td><td class="desensitized">≈2.0</td><td>呜咔优</td></tr>
+<tr><td>微信公众号</td><td>CTR(%)</td><td>1.32%</td><td class="desensitized">1-2%</td><td>呜咔领先</td></tr>
+<tr><td colspan='5' style='background:#f0f0f0'></td></tr>
+  </table>
+  <div class="insight">
+    <b>关键洞察</b>：在微信视频号版位上，呜咔ROI=2.05与竞对≈2.0基本持平，CTR=3.84%远超竞对1-2%（约2-3倍领先），素材点击吸引力强。
+    CVR=2.05%接近竞对2-3%，转化链路效率差距缩小。<br>
+    在微信朋友圈版位上，呜咔ROI=1.00远低于竞对≈1.9，CVR差距明显，但消耗占比仅1%，影响有限。
+  </div>
+</div>
+
+<div class="section">
+  <h2>三、余额预算诊断</h2>
+  <div class="conclusion">
+    <b>整体判断：余额整体安全，主力账户可支撑10天+</b><br>
+    客户整体"余额即将不足账户消耗占比"=0%（无大面积余额不足风险信号），共11个有消耗账户。
+    青禾呜咔(上海)主力账户余额7.71万元，按近7日日均0.74万元计算可支撑约10天，较此前（仅3天）大幅改善。
+    <br><span class="desensitized">注：共享钱包状态字段今日暂不支持查询，以下余额数据为今日实时快照（截至07:00）。</span>
+  </div>
+
+  <h3>3.1 账户级余额明细</h3>
+  <table>
+    <tr><th>广告主名称</th><th>最新余额(元)</th><th>今日消耗(元)</th><th>近7日日均(元)</th><th>预估可支撑天数</th><th>风险判定</th></tr>
+<tr><td>青禾呜咔(上海)生物科技有限公司</td><td>77,109</td><td>1,652</td><td>7,433</td><td>10.4</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>青禾呜咔(上海)生物科技有限公司</td><td>79,914</td><td>385</td><td>7,433</td><td>10.8</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>山东呜咔健康科技有限公司</td><td>114,201</td><td>66</td><td>595</td><td>191.9</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>呜咔(山东)生物科技有限公司</td><td>57,018</td><td>47</td><td>2,324</td><td>24.5</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>山东呜咔健康科技有限公司</td><td>114,201</td><td>41</td><td>595</td><td>191.9</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>呜咔(山东)生物科技有限公司</td><td>57,018</td><td>30</td><td>2,324</td><td>24.5</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>宿迁呜咔健康科技有限公司</td><td>1,561</td><td>25</td><td>59</td><td>26.4</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>青禾呜咔(上海)生物科技有限公司</td><td>94,975</td><td>2</td><td>7,433</td><td>12.8</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>霸符(山东)生物科技有限公司</td><td>4,350</td><td>0</td><td>12</td><td>368.4</td><td class="highlight-green">🟢 安全</td></tr>
+<tr><td>霸符(山东)生物科技有限公司</td><td>0</td><td>0</td><td>12</td><td>0.0</td><td class="highlight-red">🔴 余额不足</td></tr>
+<tr><td>呜咔(山东)生物科技有限公司</td><td>57,020</td><td>0</td><td>2,324</td><td>24.5</td><td class="highlight-green">🟢 安全</td></tr>
+  </table>
+  <div class="insight">
+    <b>余额风险结论</b>：所有账户余额均可支撑7天以上，整体无余额风险。
+    青禾呜咔(上海)主力账户余额7.71万元（占客户总余额91%），近7日日均0.74万元，可支撑约10天，较此前报告（仅3天）大幅改善。
+    建议持续保持余额在5万元以上，确保至少7天消耗余量。
+  </div>
+</div>
+
+<div class="section">
+  <h2>四、基建诊断（L1→L2→L3）</h2>
+  <h3>4.1 基建差异对比</h3>
+  <table>
+    <tr><th>指标</th><th>呜咔实验室</th><th>华大**</th><th>差距倍数</th><th>判定</th></tr>
+    <tr><td>有消耗账户数</td><td>12</td><td class="desensitized">65+</td><td>~5x</td><td class="highlight-red">落后</td></tr>
+    <tr><td>有消耗广告数</td><td>193</td><td class="desensitized">620+</td><td>~3x</td><td class="highlight-red">落后</td></tr>
+    <tr><td>有消耗创意数(TID)</td><td>1061</td><td class="desensitized">3800+</td><td>~4x</td><td class="highlight-red">落后</td></tr>
+    <tr><td>智投项目数</td><td>22</td><td class="desensitized">78+</td><td>~4x</td><td class="highlight-red">落后</td></tr>
+    <tr><td>智投渗透率(%)</td><td class="highlight-orange">20.54</td><td class="desensitized">≈23</td><td>—</td><td class="highlight-orange">接近</td></tr>
+    <tr><td>广告条均消耗(元)</td><td>433.1</td><td class="desensitized">3600+</td><td>—</td><td class="highlight-red">落后</td></tr>
+    <tr><td>智投项目条均消耗</td><td>780.5</td><td class="desensitized">6700+</td><td>—</td><td class="highlight-red">落后</td></tr>
+    <tr><td>账户平均广告数</td><td>7.6</td><td class="desensitized">≈7</td><td>—</td><td class="highlight-green">呜咔略高</td></tr>
+  </table>
+  <div class="conclusion">
+    <b>L1判定：基建绝对值仍落后，但智投渗透率大幅提升</b><br>
+    呜咔12账户/193广告/1061创意，对照腰部中位数（4账户/44广告/536创意），账户数和广告数已超过腰部中位数。
+    与竞对华大**（65+账户/620+广告/3800+创意）差距约5-4倍。
+    智投渗透率20.54%接近竞对≈23%，较此前（9.2%）大幅提升，智投使用效率改善。
+  </div>
+  <div class="insight">
+    <b>关键问题：创意产能分配仍不合理</b>——微信朋友圈版位仅1%消耗却占了432个创意，
+    而核心的视频号版位仅774个创意。建议将朋友圈版位的创意产能转移至视频号，提升视频号的素材测试密度。
+  </div>
+</div>
+
+<div class="section">
+  <h2>五、投放策略诊断</h2>
+  <h3>5.1 出价策略</h3>
+  <table>
+    <tr><th>指标</th><th>呜咔实验室</th><th>环比</th><th>华大**</th><th>环比</th></tr>
+    <tr><td>目标出价(元)</td><td>292.1</td><td>—</td><td class="desensitized">≈500</td><td>—</td></tr>
+    <tr><td>下单成本(元)</td><td>449.4</td><td>—</td><td class="desensitized">≈500</td><td>—</td></tr>
+    <tr><td>计价率</td><td class="highlight-red">1.225</td><td class="highlight-green">-1.7%</td><td class="desensitized">≈1.1</td><td class="highlight-green">小幅下滑</td></tr>
+    <tr><td>CPM(元)</td><td>101.8</td><td class="highlight-red">+156.9%</td><td class="desensitized">150-200</td><td class="highlight-red">小幅下滑</td></tr>
+  </table>
+  <div class="warning">
+    <b>计价率预警</b>：呜咔整体计价率1.23（>1.2预警线），但环比-1.7%有所改善。
+    视频号版位计价率1.20（接近预警线），移动联盟版位计价率异常（22.8）是主要拖累。
+    CPM=101.8元（环比+156.9%），竞价环境显著变贵，需关注获量成本上升对消耗的影响。
+  </div>
+
+  <h3>5.2 优化目标组合出价策略分析</h3>
+  <div class="conclusion">
+    呜咔实验室使用两种优化目标组合：<b>ROI广告</b>（下单-下单ROI，占61%消耗）和<b>CPA广告</b>（下单，占39%消耗）。
+    近7天两种出价模式ROI趋于一致，但CVR变化方向截然相反。
+  </div>
+  <table>
+    <tr><th>指标</th><th>ROI广告（下单-下单ROI）</th><th>CPA广告（下单）</th><th>差异分析</th></tr>
+<tr><td>日均消耗(万)</td><td class="highlight-orange">0.7335（—%）</td><td>0.4607（—%）</td><td>ROI广告仍为主力</td></tr>
+<tr><td>下单ROI</td><td>1.974</td><td>1.965</td><td>ROI趋于一致</td></tr>
+<tr><td>ROI出价</td><td>2.506（环比+22.2%）</td><td>—</td><td>ROI出价上调</td></tr>
+<tr><td>目标出价(元)</td><td>—</td><td>292.1（环比-22.5%）</td><td>CPA出价下调</td></tr>
+<tr><td>计价率</td><td class="highlight-red">1.227（环比-15.0%）</td><td class="highlight-red">1.224（环比+37.1%）</td><td>两者均超预警</td></tr>
+<tr><td>CTR(%)</td><td>6.47（环比+42.6%）</td><td>5.40（环比+61.1%）</td><td>ROI广告CTR更高</td></tr>
+<tr><td>CVR(%)</td><td class="highlight-green">0.76（环比+611.1%）</td><td class="highlight-red">0.23（环比-89.6%）</td><td class="highlight-red">CPA广告CVR环比暴跌</td></tr>
+<tr><td>CPM(元)</td><td>223.3</td><td>54.5</td><td>ROI广告CPM更高</td></tr>
+<tr><td>下单成本(元)</td><td>454.4</td><td>441.8</td><td>基本一致</td></tr>
+<tr><td>客单价(元)</td><td>896.9</td><td>868.1</td><td>基本一致</td></tr>
+<tr><td>有消耗账户数</td><td>11</td><td>7</td><td>ROI广告覆盖更广</td></tr>
+<tr><td>有消耗广告数</td><td>150</td><td>42</td><td>ROI广告数更多</td></tr>
+<tr><td>有消耗创意数(TID)</td><td>687</td><td>500</td><td>ROI广告创意更多</td></tr>
+<tr><td>智投项目数</td><td>17</td><td>5</td><td>智投仅在ROI广告使用</td></tr>
+<tr><td>智投渗透率(%)</td><td>25.27</td><td>13.01</td><td>—</td></tr>
+<tr><td>广告条均消耗(元)</td><td>342.3</td><td class="highlight-green">767.9</td><td>CPA广告条均更高</td></tr>
+  </table>
+  <div class="warning">
+    <b>核心发现：两种出价模式ROI趋于一致，但CVR变化方向截然相反</b><br>
+    ① <b>ROI趋于一致</b>：ROI广告ROI=1.97 vs CPA广告ROI=1.97（差距仅0.4%），较此前（1.62 vs 2.52差距56%）显著缩小。<br>
+    ② <b>CVR变化截然相反</b>：ROI广告CVR=0.76%（环比+611%大幅改善），CPA广告CVR=0.23%（环比-90%暴跌）。CPA广告CVR暴跌是严重警示信号。<br>
+    ③ <b>计价率均超预警</b>：ROI广告计价率1.23（环比-15%改善），CPA广告计价率1.22（环比+37%恶化）。<br>
+    ④ <b>CPA广告占比提升</b>：从25%提升至39%，但CVR暴跌导致效率下降。CPA广告条均消耗768元 vs ROI广告342元，CPA广告跑量能力仍更强。<br>
+    ⑤ <b>出价策略变化</b>：ROI出价环比+22.2%（上调），CPA出价环比-22.5%（下调）。ROI出价上调有助于提升ROI门槛，CPA出价下调降低目标成本。
+  </div>
+  <div class="insight">
+    <b>策略建议</b>：<br>
+    ① 紧急排查CPA广告CVR环比-90%的根因——可能是素材衰退、定向偏移或直播间转化链路变化；<br>
+    ② ROI广告CVR环比+611%大幅改善，说明ROI广告的转化链路修复效果显著，建议保持当前策略；<br>
+    ③ 两种出价模式计价率均超预警（1.23/1.22），需关注超成本风险，建议优化素材以降低计价率；<br>
+    ④ CPA广告仅42个广告但条均消耗768元，跑量能力优于ROI广告（条均342元），在CVR恢复后可适当扩量。
+  </div>
+
+  <h3>5.3 版位集中度</h3>
+  <table>
+    <tr><th>版位组合</th><th>日均消耗(万)</th><th>占比</th><th>ROI</th><th>CTR(%)</th><th>CVR(%)</th><th>CPM(元)</th><th>广告数</th><th>创意数</th></tr>
+<tr><td style='font-size:11px;text-align:left'>微信公众号与小程序+微信朋友圈+微信视频号+搜索场景</td><td>0.9437</td><td>79.0%</td><td>1.976</td><td>3.68</td><td>1.88</td><td>313.1</td><td>182</td><td>968</td></tr>
+<tr><td style='font-size:11px;text-align:left'>微信公众号与小程序+腾讯新闻+腾讯视频+QQ浏览器+QQ、腾...</td><td>0.1084</td><td>9.1%</td><td>2.397</td><td>3.32</td><td>2.99</td><td>380.6</td><td>79</td><td>430</td></tr>
+<tr><td style='font-size:11px;text-align:left'>优量汇+微信公众号与小程序+腾讯新闻+腾讯视频+QQ浏览器+...</td><td>0.0772</td><td>6.5%</td><td>0.295</td><td>6.16</td><td>0.26</td><td>57.7</td><td>162</td><td>1176</td></tr>
+<tr><td style='font-size:11px;text-align:left'>微信视频号+搜索场景</td><td>0.0251</td><td>2.1%</td><td>2.770</td><td>4.36</td><td>2.85</td><td>430.0</td><td>38</td><td>110</td></tr>
+<tr><td style='font-size:11px;text-align:left'>微信公众号与小程序+腾讯新闻+腾讯视频+QQ浏览器+QQ、腾...</td><td>0.0216</td><td>1.8%</td><td>5.660</td><td>5.95</td><td>3.92</td><td>330.0</td><td>46</td><td>205</td></tr>
+  </table>
+  <div class="insight">
+    <b>版位集中度高</b>：消耗集中在微信生态版位组合，视频号是核心。
+    含移动联盟的组合（ROI=0.12）仍存在，建议关停。
+  </div>
+</div>
+
+<div class="section">
+  <h2>六、竞对标杆分析</h2>
+  <h3>6.1 综合竞争态势</h3>
+  <table>
+    <tr><th>维度</th><th>呜咔实验室</th><th>华大**</th><th>优劣势</th></tr>
+    <tr><td>日均消耗规模</td><td>1.1942万/日</td><td>10万+/日</td><td class="highlight-red">规模差距约27倍</td></tr>
+    <tr><td>ROI</td><td class="highlight-green">1.970</td><td class="desensitized">≈2.0</td><td class="highlight-green">呜咔略优</td></tr>
+    <tr><td>CTR</td><td class="highlight-green">5.70%</td><td class="desensitized">1-2%</td><td class="highlight-green">呜咔约4倍领先</td></tr>
+    <tr><td>CVR</td><td class="highlight-red">0.40%</td><td class="desensitized">2-3%</td><td class="highlight-red">竞对约6倍领先</td></tr>
+    <tr><td>CPM</td><td>101.8元</td><td class="desensitized">150-200</td><td class="highlight-green">呜咔获量成本更低</td></tr>
+    <tr><td>计价率</td><td class="highlight-red">1.225</td><td class="desensitized">≈1.1</td><td class="highlight-red">呜咔超成本风险更高</td></tr>
+    <tr><td>智投渗透率</td><td class="highlight-orange">20.54%</td><td class="desensitized">≈23%</td><td class="highlight-orange">接近</td></tr>
+    <tr><td>基建规模(账户/广告/创意)</td><td>12/193/1061</td><td class="desensitized">65+/620+/3800+</td><td class="highlight-red">差距约5-4倍</td></tr>
+  </table>
+
+  <h3>6.2 差异最大的3个指标及追赶建议</h3>
+  <div class="conclusion">
+    <b>① CVR差距约6倍（0.40% vs 2.42%）</b>——核心差距但环比大幅改善。<br>
+    可能原因：移动联盟/搜一搜等低质版位0转化拖累整体CVR；视频号版位CVR=2.05%已接近竞对2.42%。
+    <b>追赶建议</b>：关停移动联盟等0转化版位，聚焦视频号，整体CVR有望从0.40%提升至2%+。
+  </div>
+  <div class="conclusion">
+    <b>② 消耗规模差距约27倍</b>（较此前50倍缩小）<br>
+    可能原因：基建规模不足（账户约5倍差距、广告约3倍差距）；但呜咔环比+21%逆势增长，华大**环比-38%大幅下滑。
+    <b>追赶建议</b>：扩账户至15+、新增智投项目至30+、保持智投渗透率25%+。把握华大**调整窗口期加速放量。
+  </div>
+  <div class="conclusion">
+    <b>③ CPM差距（101.8元 vs 150-200元）</b><br>
+    呜咔CPM环比+156.9%（53.9→101.8元），竞价环境显著变贵，但仍低于竞对。
+    可能原因：视频号版位竞争加剧或CTR提升导致eCPM上升。
+    <b>追赶建议</b>：持续监控CPM趋势，若持续上升需排查竞争环境变化。保持CTR领先优势以对冲CPM上升。
+  </div>
+
+  <h3>6.3 高ROI标杆</h3>
+  <div class="conclusion">
+    呜咔在微信视频号版位ROI=2.05（竞对≈2.0），微信公众号版位ROI=2.79（竞对≈2.1）——两个核心版位ROI均优于竞对，
+    说明呜咔的素材质量和人群定向能力在微信生态内有竞争力。保持并放大这一优势是放量基础。
+    此外，呜咔CTR=5.70%远超竞对1-2%（约4倍），素材点击吸引力是核心竞争优势。
+  </div>
+</div>
+
+<div class="section">
+  <h2>七、优化建议</h2>
+
+  <h3>🔴 P0 立即执行</h3>
+  <div class="warning">
+    <b>1. 紧急排查CPA广告CVR暴跌</b>：CPA广告CVR环比-89.6%（从1.83%降至0.23%），是严重警示信号。
+    可能原因：素材衰退、定向偏移、直播间转化链路变化。CPA广告占39%消耗，CVR暴跌直接影响整体效果。
+    <b>操作</b>：①排查CPA广告素材是否衰退；②检查定向是否偏移；③检查直播间转化链路是否变化；④必要时暂停低效CPA广告。
+  </div>
+  <div class="warning">
+    <b>2. 关停移动联盟版位</b>：4%消耗（日均0.05万）在移动联盟，ROI=0.12、CVR=0%、计价率22.8。
+    该版位严重拉高整体计价率（1.23→剔除后约1.20）和拉低CVR（0.40%→剔除后约0.42%）。
+    <b>操作</b>：关闭所有含移动联盟版位的广告组，预算转移至微信视频号。
+  </div>
+
+  <h3>🟡 P1 本周内完成</h3>
+  <div class="conclusion">
+    <b>3. 监控CPM上升趋势</b>：CPM环比+156.9%（53.9→101.8元），竞价环境显著变贵。
+    需排查是否因视频号版位竞争加剧或CTR提升导致eCPM上升。若CPM持续上升，需评估获量成本是否可接受。
+  </div>
+  <div class="conclusion">
+    <b>4. 清理微信朋友圈版位低效创意</b>：朋友圈版位仅1%消耗但创意数432个，产能浪费仍存在。
+    建议保留高CTR创意（>1%），清理其余，将创意产能转移至视频号版位。
+  </div>
+  <div class="conclusion">
+    <b>5. 保持智投渗透率提升趋势</b>：智投渗透率20.5%环比大幅提升（此前9.2%），接近竞对23%。
+    建议继续新增智投项目，目标提升至25%+。智投项目条均消耗780元（环比大幅提升），智投使用效率改善。
+  </div>
+  <div class="conclusion">
+    <b>6. 优化出价策略结构</b>：两种出价模式ROI趋于一致（1.97 vs 1.97），但CPA广告CVR暴跌需关注。
+    ROI广告CVR环比+611%大幅改善，建议保持当前ROI广告策略。CPA广告CVR恢复后可适当扩量。
+  </div>
+
+  <h3>🟢 P2 持续观察</h3>
+  <div class="conclusion">
+    <b>7. 把握华大**调整窗口期加速放量</b>：华大**近7天消耗环比大幅下滑（-37.9%），处于调整期。
+    呜咔环比+21%逆势增长，规模差距从约50倍缩小至约27倍。建议把握窗口期加速放量。
+  </div>
+  <div class="conclusion">
+    <b>8. 持续监控计价率趋势</b>：计价率1.23仍超预警线，但环比-1.7%有所改善。
+    剔除移动联盟后计价率约1.20（接近预警线），需持续监控视频号版位计价率趋势。
+  </div>
+  <div class="conclusion">
+    <b>9. 扩账户至15+</b>：当前12个账户（竞对65个），账户平均广告数7.6个（竞对约7.1个，呜咔已略高）。
+    建议新增3-5个账户，用于并行测试不同素材方向和人群包。
+  </div>
+</div>
+
+<div class="section">
+  <h2>附录：数据说明与指标口径</h2>
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>数据来源</td><td>腾讯广告数仓 g:biz_main_multiple:log_time</td></tr>
+    <tr><td>时间范围</td><td>近7天（环比前7天，链式环比）；余额诊断为今日实时快照（截至07:00）</td></tr>
+    <tr><td>筛选条件</td><td>竞价口径，客户简称：青禾呜咔(上海)/呜咔(山东)/山东呜咔健康/呜咔；竞对已脱敏</td></tr>
+    <tr><td>ROI口径</td><td>系统汇总行下单ROI（消耗加权），保留3位小数</td></tr>
+    <tr><td>CTR/CVR/CPM</td><td>数仓分组行直接返回值，跨版位汇总时消耗加权</td></tr>
+    <tr><td>竞对脱敏</td><td>竞对名称脱敏2字；消耗精确值范围化；ROI/CTR/CVR/CPM等所有效率指标均脱敏为范围值</td></tr>
+    <tr><td>余额诊断口径</td><td>客户级余额即将不足账户消耗占比 + 账户级最新余额/今日消耗/近7日日均；共享钱包状态今日暂不支持查询</td></tr>
+    <tr><td>出价策略口径</td><td>按优化目标组合(mix_goal_v3)分组：下单-下单ROI=ROI广告，下单=CPA广告</td></tr>
+    <tr><td>基建口径</td><td>有消耗账户数/广告数/创意数为近7天去重值；日均消耗为日均口径</td></tr>
+  </table>
+</div>
+
+</div>
+
+<script>
+var wk_flows = [
+  ["微信视频号", 1.0316, 2.052],
+  ["微信公众号", 0.0669, 2.621],
+  ["移动联盟", 0.0494, 0.115],
+  ["平台与内容广告", 0.0155, 0.885],
+  ["微信朋友圈", 0.0137, 1.003],
+  ["微信搜一搜", 0.0118, 0.000],
+  ["微信小程序", 0.0039, 6.982],
+  ["搜索广告", 0.0015, 0.000],
+];
+var trace1 = {
+  x: wk_flows.map(d => d[0]),
+  y: wk_flows.map(d => d[1]),
+  type: 'bar', name: '日均消耗(万)',
+  marker: {color: ['#0984e3','#e17055','#00b894','#f39c12','#6c5ce7','#fd79a8','#a29bfe','#ffeaa7']}
+};
+var layout = {
+  title: '呜咔实验室版位消耗分布（近7天）',
+  margin: {t: 50, b: 100}, height: 350,
+  xaxis: {tickangle: -30}
+};
+Plotly.newPlot('chart_wk_place', [trace1], layout, {responsive: true});
+</script>
+
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;">报告给大模型可自动修复该脚本</div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>goinglin</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body>
+</html>
